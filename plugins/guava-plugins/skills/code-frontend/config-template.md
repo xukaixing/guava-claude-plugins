@@ -64,6 +64,11 @@ infoPage: true
 ### 按钮                         # Drawer footer；顿号分隔（保存=提交校验+save/update，取消=关闭）
 
 保存、取消
+
+## 附件 - 合同附件               # 附件上传区块（GvUpload）→ edit.md §2.4
+
+| 名称 | 展示方式 | 业务类型 | 大小限制 | 提示 |
+| 合同附件 | pic | contractAttach | 20 | 只能上传jpg、png格式文件 |
 ```
 
 ### 生成结果示例（以上配置自动推导）

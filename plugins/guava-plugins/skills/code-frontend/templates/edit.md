@@ -97,7 +97,7 @@ const <feature>LoginInfoHeadList = build<Feature>LoginInfoHeadList();
 | 部分 | 生成 |
 | ---- | ---- |
 | 图标 | helper FormItem 追加 `suffixIcon: '<图标名>'`（GvInput prop，属性查 MCP `get_props` GvInput） |
-| 点击行为 | `<Feature>EditActions` 追加 `open<Section>: () => void`（`<Section>` = 子表单标题 PascalCase）；图标点击事件名以 MCP `get_props` GvInput 实际暴露为准，当前版本若无 icon 点击事件，方法体留 `@todo` 注释待 guava-ui 补齐 |
+| 点击行为 | `<Feature>EditActions` 追加 `open<Section>: () => void`（`<Section>` = 子表单标题 PascalCase）；helper FormItem 同时生成 `suffixIconCB: () => actions.open<Section>()`（GvForm 透传给 GvInput，禁止写成 GvForm 的 suffix 事件） |
 | 子表单 | 目标 `## 编辑表单 - <子表单>（GvDialog/GvDrawer…）` 小节生成独立 Edit 子组件 `<Base><Section>Edit.vue`（容器 / 宽度取小节注解） |
 
 > 工具栏按钮 / 操作列按钮的「打开抽屉/弹窗」（`targetForm`）除编辑表单画布外，也可指向 `## 选择弹窗 - <名>` 小节——复用 §2.3 的 `Pick<Name>.vue` 组件打开该弹窗（按钮场景无 pickMap / pickTable 回填，仅作打开查看）。
@@ -138,7 +138,7 @@ const open<Section> = () => {
 | 部分 | 生成 |
 | ---- | ---- |
 | 目标小节 | `## 选择弹窗 - <名>（GvDialog[，宽度 N]）`（内含 `### 查询` + `### 表格`）生成独立子组件 `Pick<Name>.vue`：`<GvDialog>`（`size` 取 `pick=` 括号宽度或小节注解）内查询条件 `GvForm`（工厂命名 `create<Feature>Pick<Name>SearchList`，规则同 [search-conditions.md §7](../search-conditions.md)）+ `GvTable`（列转换同 helper.md §9，命名 `create<Feature>Pick<Name>HeadList`）；列表数据接入该弹窗表格自己的「列表数据表」`listKey` |
-| 触发字段 | helper FormItem 生成**只读** `type: 'text'` + `suffixIcon: 'search'`（与 §2.2 同一交互基座）；`<Feature>EditActions` 追加 `openPick<Name>: () => void` |
+| 触发字段 | helper FormItem 生成**只读** `type: 'text'` + `suffixIcon: 'search'` + `suffixIconCB: () => actions.openPick<Name>()`（与 §2.2 同一交互基座）；`<Feature>EditActions` 追加 `openPick<Name>: () => void` |
 | 选中回填 | 子组件行点击（或确定按钮）`emit('picked', row)`；父组件监听：`pickMap` 逐对 `setFieldValue(<表单字段>, row[<弹窗列>])`；配置了 `pickTable=<子表字段>[:append\|replace]` 时同时回填内嵌表格——`replace` 整体替换、`append` 追加行，行数据按宿主子表列名同名从 `row` 抽取 |
 
 父组件接线（示意）：
@@ -167,6 +167,38 @@ const onPick<Name> = (row: Recordable) => {
 
 - 校验：生成「确认表」时若 `pick=` 目标小节不存在（画布被删/悬空引用），必须告警并在报告中注明，不得静默跳过
 - `pickMap` / `pickTable` 不作为 FormItem 属性，仅写入 actions 回填逻辑
+
+---
+
+## 2.4 附件区块（`## 附件` / tab 内 `### 附件`）
+
+设计器「附件」布局容器导出为 `## 附件 - <标题>`（主画布）或 `### 附件 - <名>`（tab 页内），附参数表：
+
+| 名称 | 展示方式 | 业务类型 | 大小限制 | 提示 |
+| 合同附件 | pic | contractAttach | 20 | 只能上传jpg、png格式文件 |
+
+- `展示方式`：`pic` → GvUpload `type="pic"`（全图片）；其余（含空）→ `type="text"`
+- `业务类型` → `params.bizType`；空 = 按 feature 推导（`<feature>Attach`）
+- `大小限制` → `:max-file-size`（MB，缺省 20）
+- `提示` → `tip-text`（仅 pic 时输出）
+
+生成规则（参照 `src/views/demo/demoAttach/DemoAttach.vue`）：
+
+1. 每个附件区块生成 `GvDivider`（label = 小节标题）+ `GvUpload`；主画布区块放页面底部（查询/表格之后），tab 内放对应 TabPane
+2. `params` 固定结构：`bizPk`（编辑场景绑 `props.rowData?.id ?? ''`）、`bizType`（上表）、`folder: 'true@<view>.<bizType>@date'`、`isHoldName: 'true'`、`fileKind`（pic → `attachImage` / text → `attachFile`）
+3. 已上传附件回显：`import { findUploadedFiles } from '@/api/gv.common'`（公共 API，禁止重新声明，见 api.md §3），`load<Name>Attach()` 方法 + `onMounted`（编辑抽屉场景挂 `init()` / visible watch）串行调用，file-list 映射逻辑同 DemoAttach（url 经 `AppConfig.filePreview` 拼接 + `encodeURI`）
+4. **frontendOnly**：不 import api，`file-list` 绑定空数组 ref，仅渲染上传组件
+
+```vue
+<GvDivider label="合同附件" />
+<GvUpload
+  uploadType="upload"
+  type="pic"
+  :max-file-size="20"
+  tip-text="只能上传jpg、png格式文件"
+  :params="attachParams"
+  :file-list="attachFiles" />
+```
 
 ---
 

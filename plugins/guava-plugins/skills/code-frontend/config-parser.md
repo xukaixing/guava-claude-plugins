@@ -59,6 +59,7 @@ infoPage: true             # 生成 <Base>Info.vue（## 详情 小节，见 info
 | `## 表格 - <描述>` | 列表；标题带 `（复选）` 注解时生成复选表格（`:multi="true"` + `@selection-change`，见 crud.md） |
 | `## 编辑表单 - <描述>` | 新增/编辑（`## 编辑` 兼容别名） |
 | `## 选择弹窗 - <名>` | 选择弹窗画布（内含 `### 查询` + `### 表格`），供 `类型=selectDialog` 字段 `扩展=pick=` 引用，生成规则见 [edit.md §2.3](templates/edit.md#23-弹出选择扩展pickpickmappicktable) |
+| `## 附件 - <描述>` | 附件上传区块（GvUpload），参数表：`名称|展示方式|业务类型|大小限制|提示`；`展示方式=pic` → `type="pic"`（全图片），否则 `type="text"`；tab 内为 `### 附件 - <名>`。生成规则见 [edit.md §2.4](templates/edit.md#24-附件区块-附件--tab-内--附件) |
 | `## 标签页` / `## 明细` / `## 详情` / `## 改进` | 同精简格式规则 |
 
 - 按 `-` 前前缀匹配；`- 描述` 作为区块标题文案（Edit Drawer 标题、搜索区分隔等）

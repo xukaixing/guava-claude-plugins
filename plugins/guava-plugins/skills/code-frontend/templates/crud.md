@@ -119,7 +119,8 @@
   <div>
     <GvForm ref="<feature>SearchFm" ref-form="<feature>SearchFm" :divider="'搜索条件'" :form-list="<feature>SearchList">
       <GvSearchBar>
-        <GvButton @click="search<Feature>List()">搜索</GvButton>
+        <!-- 检索按钮文案固定「检索」（GvSearchBar 按文案识别 bizType=search）；重置按钮禁止生成 @click（GvButton bizType=reset 内置 resetFields + 恢复初始值 + 自动重新检索） -->
+        <GvButton @click="search<Feature>List()">检索</GvButton>
         <GvButton>重置</GvButton>
       </GvSearchBar>
     </GvForm>

@@ -36,6 +36,11 @@ import { useFetch } from '@/hook/service/useFetch';
 import { findDictFromTableApi } from '@/api/admin/user';
 ```
 
+公共 API 一律从 `@/api/gv.common` import，**禁止在模块 api 文件中重新声明**（如附件回显 `findUploadedFiles`，用法见 edit.md §2.4）：
+```typescript
+import { findUploadedFiles } from '@/api/gv.common';
+```
+
 ---
 
 ## 4. 函数命名
