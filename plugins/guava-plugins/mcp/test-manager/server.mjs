@@ -136,7 +136,7 @@ const TOOLS = [
       'caseType=menu（菜单冒烟，免写代码）：specContent 为 DSL JSON，如 {"menu":["系统管理","用户管理","用户维护"],"blacklist"?["删除"]}，' +
       '执行时自动登录→进入菜单→枚举页面所有按钮逐个点击（黑名单按钮点击后取消），校验无报错；' +
       'caseType=steps（步骤流，业务逻辑用例）：specContent 为 {"logic":"逻辑说明（写入报告）","steps":[...]}，' +
-      '每步为单键对象，支持 {"menu":[...]}/{"click":"按钮名"}/{"fill":{"表单标签":"值"}}/{"select":{"标签":"选项"}}/{"expect":"文本"}/{"expectNot":"文本"}/{"expectRow":"行文本"}',
+      '每步为单键对象，支持 {"menu":[...]}/{"click":"按钮名"}/{"fill":{"表单标签":"值"}}/{"select":{"标签":"选项"}}/{"treeNode":"树节点名"}/{"tab":"页签名"}/{"expect":"文本"}/{"expectNot":"文本"}/{"expectRow":"行文本"}',
     inputSchema: {
       type: 'object',
       properties: {
@@ -231,7 +231,7 @@ const TOOLS = [
       'AI 生成用例内容（平台内嵌 claude CLI，服务端校验 DSL）。输入 Markdown 业务场景描述，返回校验通过的用例内容：' +
       'caseType=steps 返回步骤流 DSL JSON（{"logic":"...","steps":[...]}）；caseType=menu 返回菜单冒烟 DSL JSON（{"menu":[...],"blacklist"?[...]}）；' +
       'caseType=raw 返回完整 Playwright spec 源码。生成后配合 upsert_case 写入用例。' +
-      'steps 的 md 场景格式约定：## 逻辑 + ## 步骤（- 菜单：a / b、- 点击：按钮、- 填写：标签 = 值、- 选择：标签 = 选项、- 期望：文本、- 期望不出现：文本、- 期望行：文本）',
+      'steps 的 md 场景格式约定：## 逻辑 + ## 步骤（- 菜单：a / b、- 点击：按钮、- 填写：标签 = 值、- 选择：标签 = 选项、- 树节点：节点名、- 页签：页签名、- 期望：文本、- 期望不出现：文本、- 期望行：文本）',
     inputSchema: {
       type: 'object',
       properties: {

@@ -133,6 +133,19 @@ public class {ApiName}ServiceImpl implements {ApiName}Service
     }
 ```
 
+> **po.set 入参类型转换**：`po.setXxx(param.get("field"))` 需要类型转换时，直接调用 Hutool `Convert`（`import cn.hutool.core.convert.Convert;`），**不要在 ServiceImpl 中单独生成 `getDecimal(Object)` / `getBigDecimal(Object)` / `getInteger(Object)` / `getLong(Object)` 等私有类型转换辅助方法再调用**（`Convert` 已实现该功能）。例：`po.setMonthTargetQty(Convert.toBigDecimal(param.get("monthTargetQty")));`（其他场景如导出参数、SQL 条件取值仍按原规则用 `MyUtil.getValue`）：
+
+| PO 字段类型 | 写法（默认值为 `null` 的简写或显式两参均可） |
+|-------------|--------------------------------------------|
+| `BigDecimal` | `Convert.toBigDecimal(param.get("monthTargetQty"))` |
+| `Long` | `Convert.toLong(param.get("field"), null)` |
+| `Integer` | `Convert.toInt(param.get("field"), null)` |
+| `Double` | `Convert.toDouble(param.get("field"), null)` |
+| `Boolean` | `Convert.toBool(param.get("field"), null)` |
+| `String` | `Convert.toStr(param.get("field"))` |
+
+局部更新保留原值写法：`origin.setAreaUsage(params.containsKey("areaUsage") ? Convert.toInt(param.get("areaUsage"), null) : origin.getAreaUsage());`（参考 `WarehouseAreaServiceImpl`）。
+
 ### 删除
 
 ```java
@@ -190,7 +203,7 @@ public class {ApiName}ServiceImpl implements {ApiName}Service
 
 | 场景         | 模式                                                                                          |
 | ------------ | --------------------------------------------------------------------------------------------- |
-| Map → PO     | `Map2ObjUtil.toObject(param, XxxPO.class)`                                                    |
+| Map → PO     | `Map2ObjUtil.toObject(param, XxxPO.class)`（手动 `po.setXxx(param.get(...))` 时用 `Convert.toBigDecimal/toInt/toLong` 等转换，禁止自造 `getDecimal` 等转换方法） |
 | 参数校验     | `AssertMyUtil.notNull / notEmpty / errMsg`                                                    |
 | 查询结果翻译 | `transResultService.transResult(data, getTransHash())`                                        |
 | PO → 返回    | `po.toMaps()` 再翻译                                                                          |
@@ -207,4 +220,5 @@ public class {ApiName}ServiceImpl implements {ApiName}Service
 - 查询方法必须设置默认排序（`OrderItem` + `page.addOrder(oi)`）：排序列优先取 `### 列表数据表` 该列表的「排序」行（多条按行序生成多个 OrderItem），无排序行时默认 `{主表别名}.create_time DESC`
 - 新增/更新后返回翻译后的 Map：`transResultService.transResult(po.toMaps(), getTransHash())`
 - 复杂业务逻辑（Redis 同步、级联操作）用 `// todo:` 标注，不臆造 Feign 接口
+- 手动 `po.setXxx(param.get("field"))` 时类型转换统一用 Hutool `Convert`（如 `Convert.toBigDecimal(param.get("monthTargetQty"))`、`Convert.toLong(param.get("id"), null)`），禁止生成 `getDecimal` 等私有转换方法
 - 仅实现选中操作，不生成空方法

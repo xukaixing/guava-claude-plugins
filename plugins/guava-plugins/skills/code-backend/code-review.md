@@ -21,6 +21,7 @@
 - [ ] 接口 `throws IOException` 的实现方法按实际收窄（无受检异常则不写 `throws`、无 `IOException` import）
 - [ ] 未重复生成已有端点；仅补充缺失方法
 - [ ] 工具/常量/翻译/校验等能力均复用 entity / component / platform 框架现成类（未自造等价实现）；utils 工具逻辑用前已 `list_utils` / `search_utils` / `get_util` 核对，其余已 `search_platform_classes` 核对签名
+- [ ] `param.get(...)` 手动赋值 PO 字段使用 Hutool `Convert.toXxx`（未自造 `getDecimal`/`getInteger`/`getLong` 等私有转换方法）
 
 ## 2. 代码安全
 

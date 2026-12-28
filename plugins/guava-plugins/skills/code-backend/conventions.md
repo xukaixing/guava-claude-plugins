@@ -197,6 +197,7 @@ transHash.put("createTime", SysConstants.DATE_SIMPLE_DATE_TIME);
 | platform | `StrMyUtil` / `LangMyUtil` / `ArrayMyUtil` | 占位符 / i18n / 数组工具 |
 | platform | `RedisMyClient` | Redis 读写 |
 | component | `Map2ObjUtil.toObject(param, XxxPO.class)` | Map → PO |
+| hutool | `Convert.toBigDecimal / toLong / toInt / toDouble / toBool / toStr`（`cn.hutool.core.convert.Convert`） | `po.setXxx(param.get(...))` 时把取值转成对应类型；禁止自造 `getDecimal`/`getInteger`/`getLong` 等私有转换方法（不影响 `MyUtil.getValue` 的其他用途） |
 | component | `PasswordUtils` / `PasswordEncoder` | 密码盐值与加密 |
 | component | `DicConstant` / `FormatConstant` / `RedisConstant` | 字典值 / 日期格式 / Redis key 常量 |
 | entity | `BasePO` / `XxxPO.toMaps()` | PO 基类 / PO 转 Map |
